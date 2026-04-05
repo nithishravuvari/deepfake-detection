@@ -46,7 +46,7 @@ The performance drop is attributable to dataset shift — Celeb-DF uses higher-q
 
 ---
 
-## Key Finding — Grad-CAM Analysis
+## Key Finding: Grad-CAM Analysis
 
 Grad-CAM visualizations reveal a consistent and interpretable attention pattern:
 
@@ -88,14 +88,14 @@ Input face (224×224)
 
 ### Training Strategy
 
-**Phase A — Head only (frozen backbone)**
+**Phase A: Head only (frozen backbone)**
 - Freeze entire EfficientNet-B0 backbone
 - Train only the classifier head (1,281 parameters)
 - 15 epochs, lr = 1e-4, batch size = 16
 - Optimizer: Adam | Loss: Binary Cross-Entropy
 - Scheduler: ReduceLROnPlateau (patience=3)
 
-**Phase B — Fine-tuning (late layers unfrozen)**
+**Phase B: Fine-tuning (late layers unfrozen)**
 - Load best Phase A weights
 - Unfreeze `features[7]`, `features[8]`, and classifier head (1,130,673 parameters)
 - 10 epochs, lr = 3e-5 (3× lower than Phase A)
@@ -208,10 +208,10 @@ python src/cross_eval.py efficientnet
 
 All models are evaluated using the following metrics, with emphasis on recall for the fake class given the security context (missing a fake is more costly than a false alarm):
 
-- **AUC-ROC** — primary ranking metric
-- **Precision / Recall / F1** — per-class breakdown
-- **Accuracy** — overall correctness
-- **Confusion matrix** — visual breakdown of TP/FP/TN/FN
+- **AUC-ROC**: primary ranking metric
+- **Precision / Recall / F1**: per-class breakdown
+- **Accuracy**: overall correctness
+- **Confusion matrix**: visual breakdown of TP/FP/TN/FN
 
 ---
 
