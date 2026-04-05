@@ -1,0 +1,22 @@
+# Data — never commit raw videos or images
+/data/
+Celeb_real/
+FaceForensics++_C23/
+
+# Experiments — models and eval results are too large
+experiments/
+
+# Python
+__pycache__/
+*.pyc
+*.pth
+envi_deepfake/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+filelist.txt

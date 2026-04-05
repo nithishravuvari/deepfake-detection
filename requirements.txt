@@ -1,0 +1,8 @@
+torch
+torchvision
+opencv-python
+facenet-pytorch
+numpy
+tqdm
+scikit-learn
+Pillow
